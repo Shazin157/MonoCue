@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Download — MonoCue</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/logo.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="bg-glow"></div>
+
+  <header class="topbar container">
+    <a class="brand" href="./index.html">
+      <img class="brand-logo" src="./assets/logo.svg" alt="" />
+      <span>MonoCue</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Main navigation">
+      <a class="nav-link" href="./index.html">Overview</a>
+      <a class="nav-link" href="./about.html">About</a>
+      <a class="nav-link active" href="./download.html">Download</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="page-hero">
+      <span class="eyebrow">Android 8.0+ • v1.0</span>
+      <h1>Download &amp; How to Use It</h1>
+      <p class="lead">
+        Sideload the APK directly onto your Android phone, grant the alarm permissions once, and type reminders in plain English.
+      </p>
+    </section>
+
+    <section class="card download-card">
+      <div class="btn-row">
+        <a class="btn-primary" href="./downloads/MonoCue.apk" download="MonoCue.apk">
+          Download
+        </a>
+        <a class="btn-secondary" href="./about.html">How It Works</a>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <span class="eyebrow">Setup</span>
+        <h2>Install in 3 Quick Steps</h2>
+      </div>
+
+      <div class="grid-3">
+        <article class="clean-card">
+          <div class="icon-pill">1</div>
+          <h3>Download APK</h3>
+          <p>Tap the download button above in Chrome or your phone's browser to save the APK.</p>
+        </article>
+
+        <article class="clean-card">
+          <div class="icon-pill">2</div>
+          <h3>Allow Sideload</h3>
+          <p>Open the downloaded file and allow <em>Install unknown apps</em> for your browser if prompted.</p>
+        </article>
+
+        <article class="clean-card">
+          <div class="icon-pill">3</div>
+          <h3>Permissions Anytime</h3>
+          <p>Grant Notifications, Exact Alarms, and Full-Screen Alerts from the banner or anytime inside Settings.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section card">
+      <div class="section-head">
+        <span class="eyebrow">Quick-Add Guide</span>
+        <h2>Natural Time &amp; One-Tap Toggles</h2>
+        <p>Write the reminder and schedule in plain English, then pick the urgency and dismiss style using toggles.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="syntax-table">
+          <thead>
+            <tr>
+              <th>Time / Repeat</th>
+              <th>Example</th>
+              <th>Result</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>in Xm / Xh</code></td>
+              <td><code>Check oven in 25m</code></td>
+              <td>Fires 25 minutes from now</td>
+            </tr>
+            <tr>
+              <td><code>tomorrow</code> / weekday</td>
+              <td><code>Call Alex tomorrow 4:15pm</code></td>
+              <td>Schedules for tomorrow at 4:15 PM</td>
+            </tr>
+            <tr>
+              <td><code>every ...</code></td>
+              <td><code>Standup every weekday 9:30am</code></td>
+              <td>Repeats Mon–Fri at 9:30 AM</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="toggle-showcase" aria-label="Quick-Add Toggles">
+        <div class="toggle-group" data-toggle-group="urgency">
+          <span class="toggle-label">Urgency</span>
+          <div class="chip-row">
+            <button type="button" class="ui-chip active" data-urgency="full">Full-Screen</button>
+            <button type="button" class="ui-chip" data-urgency="gentle">Gentle</button>
+          </div>
+        </div>
+        <div class="toggle-group" id="dismiss-toggle-group" data-toggle-group="dismiss">
+          <span class="toggle-label">Dismiss Mode</span>
+          <div class="chip-row">
+            <button type="button" class="ui-chip">Tap</button>
+            <button type="button" class="ui-chip active">Hold 3s</button>
+            <button type="button" class="ui-chip">Slide</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    <span>MonoCue • Android v1.0</span>
+    <div class="nav-links">
+      <a href="./index.html">Overview</a>
+      <a href="./about.html">About</a>
+      <a href="./download.html">Download</a>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
