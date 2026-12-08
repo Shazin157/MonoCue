@@ -1,0 +1,39 @@
+name: Release MonoCue APK
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Run unit tests & build release APK
+        run: ./gradlew testDebugUnitTest assembleRelease --no-daemon
+
+      - name: Prepare APK asset
+        run: cp app/build/outputs/apk/release/app-release.apk "MonoCue-${GITHUB_REF_NAME}.apk"
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" "MonoCue-${GITHUB_REF_NAME}.apk" \
+            --title "MonoCue ${GITHUB_REF_NAME}" \
+            --notes "Full-screen lock-screen reminder app with ColorOS 17 Flux clocks, Liquid Glass UI, natural-language quick entry, and calendar/.ics sync."
